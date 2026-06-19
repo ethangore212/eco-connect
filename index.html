@@ -1,0 +1,364 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Connect | Live Grounded Eco-AI</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            50: '#f2f7f2',
+                            100: '#dcf0df',
+                            500: '#2d5a27',
+                            800: '#143216',
+                            900: '#0b1e0c',
+                        },
+                        leaf: '#52b788',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-image: linear-gradient(180deg, rgba(242, 247, 242, 0.95) 0%, rgba(216, 235, 216, 0.95) 100%), 
+                              url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1500&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(20, 50, 22, 0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #52b788;
+            border-radius: 3px;
+        }
+        .pillar-drawer {
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, padding 0.4s ease, margin 0.4s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col font-sans">
+
+    <!-- Custom non-alert Toast Notification Container -->
+    <div id="toast-container" class="fixed top-24 right-6 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- NAVIGATION HEADER -->
+    <header class="bg-gradient-to-r from-forest-800 to-forest-900 border-b-4 border-leaf sticky top-0 z-40 shadow-xl px-4 sm:px-8 py-4">
+        <nav class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="logo text-white text-2xl font-black tracking-tight flex items-center gap-2">
+                <span>🌿</span> Eco-<span class="text-leaf">Connect</span>
+            </div>
+            <ul class="flex flex-wrap justify-center gap-2">
+                <li><button class="tab-btn active px-4 py-2 text-sm font-bold text-emerald-100 hover:text-white rounded-full transition-all duration-300" onclick="showTab(event, 'home')">Home</button></li>
+                <li><button class="tab-btn px-4 py-2 text-sm font-bold text-emerald-100 hover:text-white rounded-full transition-all duration-300" onclick="showTab(event, 'news')">News</button></li>
+                <li><button class="tab-btn px-4 py-2 text-sm font-bold text-emerald-100 hover:text-white rounded-full transition-all duration-300" onclick="showTab(event, 'learn')">Master Hub</button></li>
+                <li><button class="tab-btn px-4 py-2 text-sm font-bold text-emerald-100 hover:text-white rounded-full transition-all duration-300" onclick="showTab(event, 'signup')">Registry</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 sm:p-8">
+        <!-- HOME TAB -->
+        <section id="home" class="tab-content block">
+            <div class="relative overflow-hidden rounded-3xl shadow-2xl mb-8 bg-cover bg-center" style="background-image: linear-gradient(180deg, rgba(11,30,12,0.45) 0%, rgba(11,30,12,0.85) 100%), url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1500&q=80');">
+                <div class="px-6 py-20 sm:py-32 text-center max-w-4xl mx-auto text-white">
+                    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6 drop-shadow-md">Connecting Communities, Sensitizing Nations</h1>
+                    <p class="text-lg sm:text-xl font-light leading-relaxed mb-8 text-emerald-50 drop-shadow-sm">
+                        Eco-Connect serves as a comprehensive digital nexus built to consolidate ecological knowledge and connect global conservation frameworks with grassroots actions. Our operational mission is to sensitize individuals on integrated environmental protection through highly technical, structural insights that enable direct local application and sustainable behavioral shifts worldwide.
+                    </p>
+                    <button onclick="showTab(null, 'learn')" class="bg-leaf hover:bg-emerald-600 text-forest-900 font-extrabold px-8 py-4 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
+                        Launch Live Search
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEWS TAB -->
+        <section id="news" class="tab-content hidden">
+            <h2 class="text-3xl font-black text-forest-800 mb-6 tracking-tight">Environmental Events & Mobilization</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Event 1 -->
+                <div class="glass-panel p-8 rounded-2xl border-l-8 border-forest-500 shadow-md hover:shadow-lg transition-all duration-300">
+                    <span class="inline-block bg-forest-100 text-forest-800 text-xs font-black tracking-wider px-3 py-1 rounded-full uppercase mb-4">Uganda Infrastructure</span>
+                    <h3 class="text-xl font-bold text-forest-800 mb-2">Kampala Urban Forestry Drive</h3>
+                    <p class="text-sm font-semibold text-emerald-700 mb-4">📅 June 15, 2026</p>
+                    <p class="text-slate-600 mb-6">Collaborating with environmental networks across Central Region districts to distribute and plant native tree species to mitigate urban heat island effects.</p>
+                    <button class="bg-forest-500 hover:bg-forest-800 text-white font-bold px-6 py-3 rounded-full transition-colors duration-300" onclick="triggerEventSignup('Kampala Urban Forestry Drive')">
+                        Volunteer Now
+                    </button>
+                </div>
+                <!-- Event 2 -->
+                <div class="glass-panel p-8 rounded-2xl border-l-8 border-leaf shadow-md hover:shadow-lg transition-all duration-300">
+                    <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-black tracking-wider px-3 py-1 rounded-full uppercase mb-4">Global Policy</span>
+                    <h3 class="text-xl font-bold text-forest-800 mb-2">United Nations Ecosystem Stabilization Forum</h3>
+                    <p class="text-sm font-semibold text-emerald-700 mb-4">📅 July 20, 2026</p>
+                    <p class="text-slate-600 mb-6">An international assembly reviewing cross-border watershed protection frameworks and community-driven climate mitigation methods.</p>
+                    <button class="bg-forest-500 hover:bg-forest-800 text-white font-bold px-6 py-3 rounded-full transition-colors duration-300" onclick="triggerEventSignup('UN Ecosystem Stabilization Forum')">
+                        Request Stream Access
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MASTER LEARN HUB -->
+        <section id="learn" class="tab-content hidden">
+            <h2 class="text-3xl font-black text-forest-800 mb-2 tracking-tight">Universal Eco-Intelligence Center</h2>
+            <p class="text-slate-600 mb-8 max-w-2xl">Ask our Live Grounded AI anything about environmental science. Our AI is configured securely through server protocols and uses live internet searches to pull current studies.</p>
+
+            <!-- GROUNDED ECO-AI INTERFACE -->
+            <div class="glass-panel p-6 sm:p-8 rounded-2xl shadow-xl border-t-4 border-leaf mb-10">
+                <div class="flex flex-col sm:flex-row gap-4 mb-4">
+                    <input type="text" id="aiInput" placeholder="Ask anything... (e.g. Current global forest cover, modern recycling projects in Uganda, climate metrics)" 
+                           class="flex-grow px-6 py-4 rounded-full border-2 border-forest-100 focus:border-leaf bg-white/70 backdrop-blur focus:bg-white outline-none text-base transition-all duration-300 shadow-inner">
+                    <button onclick="askAI()" id="searchBtn" class="bg-forest-500 hover:bg-forest-800 text-white font-bold px-8 py-4 rounded-full hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
+                        Ask Live AI
+                    </button>
+                </div>
+                <!-- AI Response Card -->
+                <div id="aiResponse" class="hidden glass-panel p-6 rounded-xl border border-leaf/40 bg-white shadow-inner flex flex-col gap-4"></div>
+            </div>
+
+            <!-- STATIC KNOWLEDGE MATRIX WITH EXPANDABLE DRAWERS -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 flex flex-col gap-6">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-2xl font-extrabold text-forest-800">Core Conservation Pillars</h3>
+                        <span class="text-xs font-bold text-forest-500 bg-emerald-100/60 px-3 py-1 rounded-full border border-forest-100">Interactive Index</span>
+                    </div>
+
+                    <!-- PILLAR 1 CARD -->
+                    <div class="glass-panel p-6 rounded-2xl border-l-4 border-forest-500 shadow-sm transition-all duration-300 hover:shadow-md">
+                        <span class="inline-block bg-emerald-100 text-forest-800 text-xs font-bold px-3 py-1 rounded-full uppercase mb-3">Pillar 1: Climate Mitigation</span>
+                        <h4 class="text-lg font-bold text-forest-800 mb-2">Carbon Sequestration</h4>
+                        <p class="text-slate-600 text-sm">Carbon sequestration is the long-term capture and storage of atmospheric carbon dioxide within biological sinks like forests and marine ecosystems to reduce greenhouse gas metrics, so you should support large-scale native tree planting.</p>
+                        <div class="mt-4 flex flex-wrap justify-between items-center gap-2">
+                            <span class="text-xs font-semibold text-slate-400 italic">Source: IPCC Technical Assessment Framework</span>
+                            <button onclick="togglePillar('pillar1')" id="btn-pillar1" class="text-sm font-extrabold text-forest-500 hover:text-forest-800 flex items-center gap-1 group transition-colors">
+                                <span>Read Deep Dive</span> <span class="group-hover:translate-x-1 transition-transform inline-block">→</span>
+                            </button>
+                        </div>
+                        <div id="pillar1" class="pillar-drawer max-h-0 overflow-hidden opacity-0 flex flex-col gap-4 border-t border-slate-200/50 mt-0">
+                            <div class="pt-6 space-y-4">
+                                <h5 class="text-xs font-black uppercase text-emerald-800 tracking-wider">Scientific Mechanism: Biomolecular Structural Storage</h5>
+                                <p class="text-xs text-slate-600 leading-relaxed">Biological sequestration is accomplished through the enzymatic carboxylation of Ribulose-1,5-bisphosphate (RuBP) via photosynthesis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIDEBAR TOOLS -->
+                <div class="flex flex-col gap-6">
+                    <div class="bg-gradient-to-br from-forest-800 to-forest-900 text-white p-6 rounded-2xl shadow-lg border-b-4 border-leaf">
+                        <h4 class="text-lg font-extrabold text-leaf mb-3">Dynamic Tip Engine</h4>
+                        <p id="tip-display" class="text-sm text-emerald-100 leading-relaxed min-h-[100px] mb-6">Click below to generate a new actionable optimization tip.</p>
+                        <button onclick="generateTip()" class="w-full bg-leaf hover:bg-emerald-600 text-forest-900 font-bold py-3 px-4 rounded-full transition-all duration-300 shadow-md">Generate Tip</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIGN UP TAB -->
+        <section id="signup" class="tab-content hidden">
+            <div class="glass-panel max-w-xl mx-auto p-8 sm:p-12 rounded-3xl shadow-xl border border-white">
+                <div class="text-center mb-8">
+                    <span class="text-4xl">✉️</span>
+                    <h2 class="text-3xl font-black text-forest-800 mt-2 mb-2 tracking-tight">Global Notification Registry</h2>
+                    <p class="text-slate-500">Subscribe into the Eco-Connect system and receive direct grounded insights.</p>
+                </div>
+                <form id="signupForm" class="flex flex-col gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-forest-800 uppercase tracking-wider mb-2">Full Name</label>
+                        <input type="text" placeholder="John Doe" required class="w-full px-5 py-3 rounded-full border border-forest-100 focus:border-leaf bg-white/70 outline-none transition-all duration-300 shadow-inner">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-forest-800 uppercase tracking-wider mb-2">Email Address</label>
+                        <input type="email" placeholder="john@example.com" required class="w-full px-5 py-3 rounded-full border border-forest-100 focus:border-leaf bg-white/70 outline-none transition-all duration-300 shadow-inner">
+                    </div>
+                    <button type="submit" class="w-full mt-4 bg-forest-500 hover:bg-forest-800 text-white font-bold py-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300">Register Account</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-forest-900 text-emerald-100 py-8 text-center text-xs mt-12 border-t border-forest-800">
+        <p>&copy; 2026 Eco-Connect Initiative. Driven by Grounded Environmental Intelligence Safely.</p>
+    </footer>
+
+    <!-- INTERACTIVITY SCRIPTS -->
+    <script>
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `glass-panel pointer-events-auto flex items-center gap-3 p-4 rounded-xl border-l-4 shadow-xl translate-x-12 opacity-0 transition-all duration-300 ${
+                type === 'success' ? 'border-leaf bg-emerald-50 text-emerald-900' : 'border-red-500 bg-red-50 text-red-900'
+            }`;
+            toast.innerHTML = `<span class="text-lg">${type === 'success' ? '🌿' : '⚠️'}</span><span class="text-sm font-semibold">${message}</span>`;
+            container.appendChild(toast);
+            requestAnimationFrame(() => { toast.classList.remove('translate-x-12', 'opacity-0'); });
+            setTimeout(() => {
+                toast.classList.add('translate-x-12', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        function showTab(event, tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => { content.classList.add('hidden'); content.classList.remove('block'); });
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => { btn.classList.remove('active', 'bg-leaf', 'text-forest-900'); btn.classList.add('text-emerald-100'); });
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById(tabId).classList.add('block');
+            if (event) { event.currentTarget.classList.add('active', 'bg-leaf', 'text-forest-900'); }
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function togglePillar(pillarId) {
+            const drawer = document.getElementById(pillarId);
+            const button = document.getElementById('btn-' + pillarId);
+            const isOpen = !drawer.classList.contains('max-h-0');
+            if (isOpen) {
+                drawer.classList.add('max-h-0', 'opacity-0', 'mt-0', 'p-0');
+                drawer.classList.remove('max-h-[1000px]', 'opacity-100', 'mt-4', 'p-4');
+                button.innerHTML = `<span>Read Deep Dive</span> <span class="group-hover:translate-x-1 transition-transform inline-block">→</span>`;
+            } else {
+                drawer.classList.remove('max-h-0', 'opacity-0', 'mt-0', 'p-0');
+                drawer.classList.add('max-h-[1000px]', 'opacity-100', 'mt-4', 'p-4');
+                button.innerHTML = `<span>Close Deep Dive</span> <span class="transition-transform inline-block rotate-90">→</span>`;
+            }
+        }
+
+        function triggerEventSignup(eventName) {
+            showToast(`Registered successfully for the "${eventName}"!`, 'success');
+        }
+
+        const ecoTips = [
+            "Composting is the aerobic decomposition of organic waste materials into nutrient-dense humus...",
+            "Greywater recycling is the structural collection and reuse of wastewater generated from household sinks..."
+        ];
+
+        function generateTip() {
+            const display = document.getElementById('tip-display');
+            const randomTip = ecoTips[Math.floor(Math.random() * ecoTips.length)];
+            display.style.opacity = 0;
+            setTimeout(() => { display.innerText = randomTip; display.style.opacity = 1; }, 200);
+        }
+
+        // REFACTORED TO TALK SECURELY TO YOUR BACKEND ROUTE (No API keys exposed here)
+        async function askAI() {
+            const query = document.getElementById('aiInput').value.trim();
+            const responseBox = document.getElementById('aiResponse');
+
+            if (!query) {
+                showToast("Please enter a question or topic first.", "error");
+                return;
+            }
+
+            const environmentalKeywords = [
+                "environment", "conservation", "eco", "green", "carbon", "climate", "pollution",
+                "waste", "recycle", "solar", "wind", "energy", "soil", "water", "forest", "tree",
+                "biodiversity", "habitat", "species", "ocean", "river", "agriculture", "plastic",
+                "earth", "sustainability", "plant", "warming", "nature", "wildlife", "ecosystem"
+            ];
+
+            const lowerQuery = query.toLowerCase();
+            const isEnvironmental = environmentalKeywords.some(keyword => lowerQuery.includes(keyword));
+
+            responseBox.classList.remove('hidden');
+            responseBox.innerHTML = `
+                <div class="flex items-center gap-3 py-4">
+                    <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-leaf"></div>
+                    <span class="text-sm font-semibold text-slate-500 animate-pulse">Running biosphere verification & processing secure stream...</span>
+                </div>`;
+
+            if (!isEnvironmental) {
+                setTimeout(() => {
+                    responseBox.innerHTML = `
+                        <div class="border-l-4 border-red-500 bg-red-50 text-red-950 p-4 rounded-lg flex flex-col gap-1 text-sm">
+                            <strong class="text-red-700">GUARDRAIL ACCESS DENIED</strong>
+                            <p>The query "<em>${query}</em>" failed our environmental guardrail checks. Please rephrase with eco-centric metrics.</p>
+                        </div>`;
+                }, 800);
+                return;
+            }
+
+            try {
+                // Pointing safely to your locally running Node backend proxy tool
+                const backendUrl = "http://localhost:5000/api/ask-eco-ai";
+                const response = await fetch(backendUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query })
+                });
+
+                if (!response.ok) throw new Error("API call failed through backend proxy.");
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const aiText = candidate.content.parts[0].text;
+                    let sourcesHtml = '';
+                    const groundingMetadata = candidate.groundingMetadata;
+                    
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        const attributions = groundingMetadata.groundingAttributions
+                            .map(attr => ({ uri: attr.web?.uri, title: attr.web?.title }))
+                            .filter(src => src.uri && src.title);
+
+                        if (attributions.length > 0) {
+                            sourcesHtml = `
+                                <div class="mt-4 pt-3 border-t border-emerald-100 flex flex-col gap-2">
+                                    <p class="text-xs font-black tracking-wider text-emerald-800 uppercase">Live Web Citations & Verification Sources</p>
+                                    <ul class="flex flex-wrap gap-2 text-xs">
+                                        ${attributions.map(src => `
+                                            <li>
+                                                <a href="${src.uri}" target="_blank" class="inline-flex items-center gap-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full border border-emerald-200 transition-colors">
+                                                    🔗 ${src.title}
+                                                </a>
+                                            </li>`).join('')}
+                                    </ul>
+                                </div>`;
+                        }
+                    }
+
+                    responseBox.innerHTML = `
+                        <div class="flex flex-col gap-2">
+                            <span class="text-xs font-black tracking-wider text-leaf uppercase">Eco-AI Live Output</span>
+                            <p class="text-base font-semibold leading-relaxed text-slate-800 italic">"${aiText}"</p>
+                            ${sourcesHtml}
+                        </div>`;
+                } else {
+                    throw new Error("Invalid output layout processed.");
+                }
+            } catch (error) {
+                console.error(error);
+                responseBox.innerHTML = `
+                    <div class="border-l-4 border-amber-500 bg-amber-50 text-amber-950 p-4 rounded-lg text-sm">
+                        <strong>Eco-AI Engine Interface Error</strong>
+                        <p>We are encountering issues communicating via your backend proxy channel. Ensure your node server is running on port 5000.</p>
+                    </div>`;
+            }
+        }
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast("Success! Your profile is registered.", "success");
+        });
+    </script>
+</body>
+</html>
